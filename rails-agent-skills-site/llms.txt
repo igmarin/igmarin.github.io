@@ -1,39 +1,48 @@
 # Rails Agent Skills
 
-> A curated library of 28 executable skill files and 9 orchestrating agents that turn AI coding assistants into disciplined Rails developers who follow conventions, write tests first, and ship production-quality code.
+> 9 skills that tell a coding agent (Claude Code, Codex, Cursor, Cline and others) how to write, test and review code in a Rails app or engine.
 
-Each skill lives in `skills/<category>/<name>/SKILL.md` and follows a consistent template: YAML frontmatter, Quick Reference, HARD-GATE (non-negotiable rules), Core Process (step-by-step instructions), Output Quality (graded checklist), Extended Resources (progressive disclosure), and Integration (next skill to chain).
+Each skill is one `skills/<name>/SKILL.md` file. The agent reads its one-sentence description and loads the full file only when the task matches. The README is the maintained reference.
 
-Agents live in `agents/<name>/SKILL.md` and orchestrate multiple skills into complete development loops. The TDD agent chains: load-context → plan-tests → write-tests → implement → code-review → PR.
+## Skills
 
-## Skill Categories
+- `rails-baseline`: service result contract, RSpec style, review severity scale and check command for any Rails code change
+- `rails-engine`: host contract, dummy-app boot check, install generator and gemspec bounds for engines and gems with a Railtie
+- `review-migration`: schema and backfill in separate steps, safe `NOT NULL`, concurrent indexes
+- `security-check`: runs Brakeman and bundler-audit; looks for XSS, CSRF, SQL injection, IDOR, mass assignment and leaked credentials
+- `implement-authorization`: policy scopes, denied-access handling, denied-path specs per role
+- `implement-background-job`: idempotency, retry and discard rules for Active Job, Sidekiq and Solid Queue
+- `implement-hotwire`: Turbo and Stimulus changes that start from plain HTML and still work with JavaScript off
+- `optimize-performance`: a fix for a slow endpoint or query, plus a query-count regression spec
+- `generate-api-collection`: keeps one Postman v2.1 collection per app or engine in sync with the REST routes
 
-- **Testing (3)**: write-tests, test-service, plan-tests
-- **Code Quality (6)**: code-review, review-architecture, security-check, apply-conventions, implement-authorization, refactor-code
-- **Engines (8)**: create, test, review, release, document, install, extract, upgrade
-- **Infrastructure (5)**: review-migration, implement-background-job, seed-database, optimize-performance, version-api, implement-hotwire
-- **API (2)**: generate-api-collection, implement-graphql
-- **Context (2)**: load-context, setup-environment
+## Workflow
 
-Plus 15 shared skills from ruby-core-skills for YARD docs, DDD, service objects, and process discipline.
+The workflow (`intake`, then `heads-down`, then `ship-gate`) lives in agnostic-planning-skills. This pack supplies the Rails rules it loads: `heads-down` loads `rails-baseline` (plus `rails-engine` for an engine), and `ship-gate` loads `review-migration`, `security-check` or `implement-background-job` when the diff calls for them.
 
-## Agents (9)
+## Install
 
-TDD, Review, Quality, Engine, Bug Fix, GraphQL, Migration, Background Job, Setup
+With the `ruby-rails` profile, which also installs ruby-core-skills and agnostic-planning-skills:
 
-## Core Rule
+```sh
+git clone https://github.com/igmarin/agnostic-planning-skills.git
+cd agnostic-planning-skills
+bash scripts/setup-profile.sh ruby-rails
+```
 
-Every code-producing skill enforces a HARD-GATE: no implementation code until a failing test proves the feature is missing. The TDD sequence: Write test → Run test → Verify it FAILS for the right reason → Implement → Verify it PASSES.
+Claude Code users then run `bash scripts/link-claude-skills.sh` from the same checkout.
 
-## Context Engineering
+Without cloning:
 
-Uses lean-ctx for compressed, cached file access with 10 read modes (map, signatures, aggressive, entropy). Replaces raw file reads with token-efficient alternatives, reducing context usage by 50-80%.
+```sh
+npx skills add igmarin/agnostic-planning-skills -g --skill '*' -a claude-code codex -y
+npx skills add igmarin/ruby-core-skills -g --skill '*' -a claude-code codex -y
+npx skills add igmarin/rails-agent-skills -g --skill '*' -a claude-code codex -y
+```
 
-## Ecosystem
+## Links
 
-Part of a six-repo composable skill ecosystem with automatic dependency resolution via agent-mcp-runtime. Connected repos: ruby-core-skills, hanakai-yaku, agnostic-planning-skills, agent-mcp-runtime, ruby-skill-bench.
-
-## Source
-
-- [GitHub](https://github.com/igmarin/rails-agent-skills)
-- Install: `npx skills add igmarin/rails-agent-skills` or `gh skill install igmarin/rails-agent-skills`
+- [README](https://github.com/igmarin/rails-agent-skills#readme): maintained reference
+- [Skill files](https://github.com/igmarin/rails-agent-skills/tree/main/skills)
+- [Changelog](https://github.com/igmarin/rails-agent-skills/blob/main/CHANGELOG.md): includes skills removed in 9.0.0
+- [Workflow](https://github.com/igmarin/agnostic-planning-skills#workflow): in agnostic-planning-skills

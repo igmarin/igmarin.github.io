@@ -1,27 +1,41 @@
 # Ruby Core Skills
 
-> Core Ruby skills for AI agent evaluation. A structured library of 16 skills encoding language fundamentals, standard library mastery, and idiomatic patterns for benchmarking.
+> Four agent skills for Ruby developers who use a coding agent (Claude Code, Codex, Cursor and others): house rules for plain Ruby and gems, plus on-demand cards for service objects, external API clients and domain modeling.
 
-Three kinds of skills, one consistent format (SKILL.md):
+Each skill is a Markdown file under `skills/`. The agent reads its one-sentence description and loads the full file only when the request matches. Nothing in this pack depends on Rails. The README is the maintained reference.
 
-- **Process-Discipline (5)**: tdd-process, refactor-process, review-process, security-review-process, test-planning-process — define rigorous gates and workflows the agent must follow
-- **Atomic (10)**: create-service-object, implement-calculator-pattern, integrate-api-client, define-domain-language, model-domain, review-domain-boundaries, triage-bug, respond-to-review, write-yard-docs, skill-router — define concrete patterns and output structures
-- **Planning (1)**: generate-tdd-tasks — breaks features into structured task lists before the agent builds
+## Skills
 
-Every code-producing skill enforces the same HARD-GATE: Write test → Run test → Verify it FAILS for the right reason → Implement → Verify it PASSES.
+- `ruby-baseline`: Ruby version floor, where the first test goes, one spec style, YARD on changed public APIs and review severity, for any plain Ruby or gem change
+- `create-service-object`: a service class with `.call` and one result contract, `{ success:, response: }`
+- `integrate-api-client`: an external API client in five layers (Auth, Client, Fetcher, Builder, Entity) that treats vendor responses as untrusted
+- `model-domain`: models concepts around their invariants, settles shared terms and finds leaks between bounded contexts
 
-Skills chain into complete workflows via the `skill-router`:
-- **TDD Feature Loop**: test-planning → tdd-process → refactor-process → linters → write-yard-docs → review-process → respond-to-review
-- **Bug Fix**: triage-bug → test-planning → tdd-process → refactor-process
-- **Domain Discovery**: define-domain-language → model-domain → review-domain-boundaries
+## Workflow
 
-This repository is deliberately agent-free. Agents live in framework-specific repos (rails-agent-skills, hanakai-yaku) that compose core skills.
+The workflow lives in agnostic-planning-skills, which this pack depends on: `intake` writes acceptance criteria, `heads-down` builds them test-first, `ship-gate` runs checks and review and opens a draft PR. The nearest `Gemfile` or `.gemspec` decides which baseline loads: `ruby-baseline` for plain Ruby, `rails-baseline` from rails-agent-skills if it depends on Rails.
 
-## Docs
+## Install
 
-- [README](https://github.com/igmarin/ruby-core-skills): Full reference with skill catalog and workflow chains
-- [SKILL.md files](https://github.com/igmarin/ruby-core-skills/tree/main/skills): Individual skill definitions organized by type
+With the `ruby-rails` profile, which also installs the planning and Rails packs:
 
-## Source
+```sh
+git clone https://github.com/igmarin/agnostic-planning-skills.git
+cd agnostic-planning-skills
+bash scripts/setup-profile.sh ruby-rails
+```
 
-- [GitHub](https://github.com/igmarin/ruby-core-skills)
+Claude Code users also run `bash scripts/link-claude-skills.sh` from the same checkout.
+
+Without cloning:
+
+```sh
+npx skills add igmarin/agnostic-planning-skills -g --skill '*' -a claude-code codex -y
+npx skills add igmarin/ruby-core-skills -g --skill '*' -a claude-code codex -y
+```
+
+## Links
+
+- [README](https://github.com/igmarin/ruby-core-skills#readme): maintained reference, including replacements for removed skills
+- [Skill files](https://github.com/igmarin/ruby-core-skills/tree/main/skills)
+- [Workflow](https://github.com/igmarin/agnostic-planning-skills#workflow): in agnostic-planning-skills

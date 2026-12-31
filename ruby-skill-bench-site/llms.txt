@@ -1,44 +1,50 @@
 # Ruby Skill Bench
 
-> A high-fidelity evaluation engine for benchmarking AI agent skills across any stack (Rails-first, but extensible).
-> It runs an agent twice — once without skill context (baseline) and once with it (context) — then uses a blind LLM judge to score both outputs independently across 5 dimensions. The difference is the skill's measurable ROI.
+> A Ruby gem that tests whether a skill (a `SKILL.md` file of instructions for an AI coding agent) improves the agent's work.
+> It gives the agent the same task twice, once without the skill (baseline) and once with it (context). A judge model scores each result separately, and the report shows both scores, the difference, and a PASS or FAIL.
 
-Ruby Skill Bench is a Ruby gem (`ruby-skill-bench`) distributed via RubyGems. It provides a CLI (`skill-bench`) and a programmatic Ruby API. It supports 8 LLM providers: OpenAI, Anthropic, Google Gemini, Azure OpenAI, Ollama, Groq, DeepSeek, and OpenCode.
+The gem is `ruby-skill-bench`, the command is `skill-bench`, and it needs Ruby 3.3 or newer. Tasks and skills can be about any language. It supports 12 LLM providers: OpenAI, Anthropic, Gemini, Azure OpenAI, Ollama, Groq, DeepSeek, Mistral, OpenCode, OpenRouter, xAI, and Amazon Bedrock. A `mock` provider works offline and gives fixed scores.
 
-The core evaluation loop:
-1. `skill-bench init` — creates `skill-bench.json` with provider config and allowed shell commands
-2. `skill-bench skill new` — scaffolds a `skills/<name>/SKILL.md` with the agent instructions
-3. `skill-bench eval new` (or `eval generate`) — creates `evals/<name>/task.md` + `criteria.json`
-4. `skill-bench run <eval> --skill=<name>` — runs baseline + context agents, judges both, prints delta table
+The steps:
+1. `skill-bench init --<provider>` writes `skill-bench.json` with the provider, the model, and a command time limit. Keep the API key in an environment variable.
+2. `skill-bench skill new <name>` creates `skills/<name>/SKILL.md` with placeholder text.
+3. `skill-bench eval new <name>` creates `evals/<name>/task.md` and `criteria.json`. `skill-bench eval generate <skill>` asks the model to draft them (paid).
+4. `skill-bench validate --criteria evals/<name>/criteria.json` checks the files, config, and key without calling a model.
+5. `skill-bench run <eval> --skill <name>` runs both agents, judges both results, and prints the scores. `--runs N` repeats the eval and reports the mean, minimum, and maximum.
 
-Every run executes inside an isolated Git sandbox (`Dir.mktmpdir`). State changes are captured as a `git diff`. The host filesystem is never modified. Sandboxes are deleted after each run.
+Each agent works on a temporary copy of the eval directory, which is deleted after the run. Its changes are captured as a git diff. The agent's file tools and git run on the host, on that copy. Commands are refused unless they are listed in `allowed_commands`. Allowed commands run in a Docker container without network access. Without Docker they are refused, unless `allow_host_execution` is set. The sandbox limits mistakes. It is not a security boundary, with or without Docker.
 
-The judge scores both outputs blindly (two separate LLM calls, never comparing them side-by-side) across 5 mandatory dimensions: Correctness, Skill Adherence, Code Quality, Test Coverage, and Documentation. `max_score` values in `criteria.json` must sum to 100. Custom dimensions are allowed.
+The judge scores each result in its own request and is not told which run had the skill. It never sees the skill itself, so the `skill_adherence` description in `criteria.json` has to name what should be visible in the output. Five dimensions are required: correctness, skill_adherence, code_quality, test_coverage, and documentation. You can add your own. The `max_score` values must add up to 100.
 
-Pass/fail requires both: `context_total >= pass_threshold` AND `total_delta >= minimum_delta`. A skill that scores well but shows a negative delta still fails — it means the skill hurt the agent.
+The verdict is PASS when `context_total >= pass_threshold` and `total_delta >= minimum_delta`. The defaults are 70 and 10. A `minimum_delta` can be negative, for evals that check that a skill does no harm.
 
-Results are appended to `.skill-bench-history.json` for trend tracking across runs.
+Each scored run adds an entry to `.skill-bench-trends.json`, unless an agent was cut off at the step limit.
 
 ## Docs
 
-- [README](README.md): Full usage reference — 4-step flow, CLI commands, scoring engine, criteria.json format, output format, iteration workflow, reliability and security model
-- [Architecture](docs/architecture.md): Component breakdown (RunnerService, ReactAgent, EvaluationRunner, DeltaReport, Judge, Sandbox, BaseClient), data flow between components, directory conventions
-- [First Eval Guide](docs/first-eval-guide.md): 5-minute quickstart — install, init, write a skill, create an eval, run it
+- [README](https://github.com/igmarin/ruby-skill-bench/blob/main/README.md): quickstart, commands, how to read a verdict, security in brief
+- [First eval guide](https://github.com/igmarin/ruby-skill-bench/blob/main/docs/first-eval-guide.md): one skill through one eval, from an empty directory to a real score
+- [Recommended usage](https://github.com/igmarin/ruby-skill-bench/blob/main/docs/recommended-usage.md): designing evals, cost, CI
+- [Testing guide](https://github.com/igmarin/ruby-skill-bench/blob/main/docs/testing-guide.md): eval files, output formats (human, JSON, JUnit XML, HTML), trends file, GitHub Action
+- [Configuration](https://github.com/igmarin/ruby-skill-bench/blob/main/docs/configuration.md): providers, allowed commands, skill sources, error messages
+- [Docker](https://github.com/igmarin/ruby-skill-bench/blob/main/docs/docker.md): the container that commands run in
+- [Architecture](https://github.com/igmarin/ruby-skill-bench/blob/main/docs/architecture.md): components, run lifecycle, source map
+- [Security policy](https://github.com/igmarin/ruby-skill-bench/blob/main/SECURITY.md): threat model and vulnerability reports
 
 ## Source
 
-- [CLI entry point](lib/skill_bench/cli.rb): Thor-based CLI — InitCommand, RunCommand, SkillCommand, EvalCommand
-- [RunnerService](lib/skill_bench/services/): Orchestrates baseline + context agent runs; resolves eval, skill, and provider
-- [ReactAgent](lib/skill_bench/agent.rb): Stateful Thought → Tool → Observation loop
-- [EvaluationRunner](lib/skill_bench/evaluation.rb): Blind judging — builds JudgePrompt, calls Judge twice, delegates to DeltaReport
-- [DeltaReport](lib/skill_bench/delta_report.rb): Per-dimension delta computation and pass/fail verdict
-- [Judge](lib/skill_bench/judge.rb): LLM call that scores a single agent output against criteria
-- [Clients](lib/skill_bench/clients/): Provider-agnostic BaseClient (Template Method pattern) + per-provider implementations
-- [OutputFormatter](lib/skill_bench/output_formatter.rb): Human-readable, JSON, and JUnit XML output formats
-- [TemplateRegistry](lib/skill_bench/services/): Programmatic eval scaffolding — 3 template types × 10 Rails pattern categories
+- [CLI dispatch](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/cli.rb)
+- [RunnerService](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/services/runner_service.rb): runs one eval
+- [ReactAgent](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/agent/react_agent.rb): the thought, tool call, observation loop
+- [Evaluation::Runner](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/evaluation/runner.rb): blind judging
+- [DeltaReport](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/delta_report.rb): deltas and verdict
+- [Sandbox](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/execution/sandbox.rb): temporary copy and container
+- [Clients](https://github.com/igmarin/ruby-skill-bench/tree/main/lib/skill_bench/clients): one client per provider
+- [OutputFormatter](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/output_formatter.rb): report formats
+- [TemplateRegistry](https://github.com/igmarin/ruby-skill-bench/blob/main/lib/skill_bench/services/template_registry.rb): starter text for evals and skills from Ruby, 3 types and 10 Rails categories
 
 ## Optional
 
-- [Testing Guide](docs/testing-guide.md): Test structure, how to run evaluations, how to create new eval tasks
-- [CHANGELOG](CHANGELOG.md): Release history
-- [Gemspec](ruby-skill-bench.gemspec): Dependencies and gem metadata
+- [Changelog](https://github.com/igmarin/ruby-skill-bench/blob/main/CHANGELOG.md)
+- [Gemspec](https://github.com/igmarin/ruby-skill-bench/blob/main/ruby-skill-bench.gemspec)
+- [Examples](https://github.com/igmarin/ruby-skill-bench/blob/main/examples/README.md)

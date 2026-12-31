@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Turn any Rails app into an AI-ready codebase with one command. Generates CLAUDE.md, AGENTS.md, .cursorrules and runs a live MCP server for real-time introspection.">
+  <meta name="description" content="Ruby gem that maps a Rails app for AI coding assistants. Writes context files for Claude Code, Codex, Gemini, GitHub Copilot and Cursor / Grok Build, and runs a read-only MCP server.">
   <link rel="canonical" href="https://igmarin.github.io/rails-ai-bridge-site/" />
   <meta name="author" content="Ismael Marin">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://igmarin.github.io/rails-ai-bridge-site/">
   <meta property="og:title" content="rails-ai-bridge — Give Your AI a Map of Your Rails App">
-  <meta property="og:description" content="Turn any Rails app into an AI-ready codebase with one command. Generates CLAUDE.md, AGENTS.md, .cursorrules and runs a live MCP server for real-time introspection.">
+  <meta property="og:description" content="Ruby gem that maps a Rails app for AI coding assistants. Writes context files for Claude Code, Codex, Gemini, GitHub Copilot and Cursor / Grok Build, and runs a read-only MCP server.">
   <meta property="og:site_name" content="Ismael Marin — rails-ai-bridge">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="rails-ai-bridge — Give Your AI a Map of Your Rails App">
-  <meta name="twitter:description" content="Turn any Rails app into an AI-ready codebase with one command. Generates CLAUDE.md, AGENTS.md, .cursorrules and runs a live MCP server for real-time introspection.">
+  <meta name="twitter:description" content="Ruby gem that maps a Rails app for AI coding assistants. Writes context files for Claude Code, Codex, Gemini, GitHub Copilot and Cursor / Grok Build, and runs a read-only MCP server.">
   <meta name="twitter:creator" content="@igmarin">
 
   <title>rails-ai-bridge — Give Your AI a Map of Your Rails App</title>
@@ -28,14 +28,11 @@
     section {
       max-width: none;
       margin: 0;
-      padding: 0;
+      padding: 5rem 0;
     }
   </style>
 </head>
 <body>
-
-  <div class="noise-overlay"></div>
-  <div class="content-wrapper">
 
     <nav>
       <a href="/" class="nav-logo">ismael<span>.marin</span></a>
@@ -66,11 +63,11 @@
             </h1>
             <p class="text-xl text-gray-light leading-relaxed max-w-xl mb-10">
               AI coding assistants work better when they know your app's actual structure.
-              This gem gives them a map — so they write code that fits your conventions,
-              not generic Rails patterns.
+              This gem writes context files for each assistant and runs a read-only MCP server
+              that answers questions about your schema, models, and routes.
             </p>
             <div class="flex flex-wrap gap-4">
-              <span class="inline-block bg-rust/10 text-white px-6 py-2 rounded-full text-sm font-medium">Zero config</span>
+              <span class="inline-block bg-rust/10 text-white px-6 py-2 rounded-full text-sm font-medium">Rails 7.1+</span>
               <span class="inline-block bg-teal/10 text-white px-6 py-2 rounded-full text-sm font-medium">Read-only</span>
               <span class="inline-block bg-ink text-white px-6 py-2 rounded-full text-sm font-medium">Open source</span>
             </div>
@@ -89,21 +86,25 @@
               <text x="211" y="140" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="10" font-weight="600" fill="#B85C38">bridge</text>
 
               <!-- AI assistants -->
-              <rect x="295" y="60" width="105" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
-              <text x="347" y="75" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">Claude Code</text>
-              <text x="347" y="90" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">static file</text>
+              <rect x="295" y="29" width="122" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
+              <text x="356" y="44" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">Claude Code</text>
+              <text x="356" y="59" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">CLAUDE.md</text>
 
-              <rect x="295" y="115" width="105" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
-              <text x="347" y="130" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">Cursor</text>
-              <text x="347" y="145" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">MCP tools</text>
+              <rect x="295" y="84" width="122" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
+              <text x="356" y="99" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9.5" font-weight="500" fill="#ffffff">Cursor / Grok Build</text>
+              <text x="356" y="114" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">.cursor/rules</text>
 
-              <rect x="295" y="170" width="105" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
-              <text x="347" y="185" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">Copilot</text>
-              <text x="347" y="200" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">both layers</text>
+              <rect x="295" y="139" width="122" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
+              <text x="356" y="154" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">GitHub Copilot</text>
+              <text x="356" y="169" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">.github</text>
 
-              <rect x="295" y="225" width="105" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
-              <text x="347" y="240" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">Codex</text>
-              <text x="347" y="255" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">AGENTS.md</text>
+              <rect x="295" y="194" width="122" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
+              <text x="356" y="209" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">Codex</text>
+              <text x="356" y="224" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">AGENTS.md</text>
+
+              <rect x="295" y="249" width="122" height="42" rx="10" fill="#141c28" stroke="#B85C38" stroke-width="1.5"/>
+              <text x="356" y="264" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">Gemini</text>
+              <text x="356" y="279" text-anchor="middle" dominant-baseline="middle" font-family="DM Mono, monospace" font-size="9" fill="#94a3b8">GEMINI.md</text>
             </svg>
           </div>
         </div>
@@ -144,7 +145,7 @@
               </li>
             </ul>
             <div class="mt-8 pt-4 border-t border">
-              <p class="text-sm text-muted">Result: slower responses, more corrections, higher token bills.</p>
+              <p class="text-sm text-muted">Tokens go to working out structure the app already defines.</p>
             </div>
           </div>
 
@@ -157,23 +158,23 @@
             <ul class="flex-col gap-4 text-gray-light leading-relaxed">
               <li class="flex gap-3">
                 <span class="text-teal mt-1">—</span>
-                <span>Knows your exact schema, routes, and model relationships</span>
+                <span>Gets an overview of the schema, routes, and main models at session start</span>
               </li>
               <li class="flex gap-3">
                 <span class="text-teal mt-1">—</span>
-                <span>Understands your team conventions and architecture</span>
+                <span>Sees the conventions and architecture patterns found in the code</span>
               </li>
               <li class="flex gap-3">
                 <span class="text-teal mt-1">—</span>
-                <span>Drills into specifics on demand via live MCP tools</span>
+                <span>Asks MCP tools about one model, table, or controller when it needs detail</span>
               </li>
               <li class="flex gap-3">
                 <span class="text-teal mt-1">—</span>
-                <span>Writes code that actually fits your codebase</span>
+                <span>Works from this app's structure, not a generic Rails tutorial</span>
               </li>
             </ul>
             <div class="mt-8 pt-4 border-t border">
-              <p class="text-sm text-teal font-medium">Result: faster first useful response, fewer corrections.</p>
+              <p class="text-sm text-teal font-medium">Files give the overview. Tools return the exact details.</p>
             </div>
           </div>
         </div>
@@ -202,28 +203,32 @@
               </div>
               <h3 class="text-2xl font-bold text-white mb-3">Static context files</h3>
               <p class="text-muted mb-6 leading-relaxed">
-                Compact, assistant-specific files generated once and committed to your repo.
-                They give the AI passive orientation every time a session starts.
+                Snapshots of your app, written for each assistant and committed to your repo.
+                Assistants read them when a session starts. Regenerate them after meaningful changes.
               </p>
               <div class="flex-col gap-2">
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
                   <span class="text-rust font-mono text-sm font-medium">CLAUDE.md</span>
                   <span class="text-muted text-sm">for Claude Code</span>
                 </div>
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
                   <span class="text-rust font-mono text-sm font-medium">AGENTS.md</span>
                   <span class="text-muted text-sm">for OpenAI Codex</span>
                 </div>
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
-                  <span class="text-rust font-mono text-sm font-medium">.cursorrules</span>
-                  <span class="text-muted text-sm">for Cursor</span>
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
+                  <span class="text-rust font-mono text-sm font-medium">.cursor/rules/*.mdc</span>
+                  <span class="text-muted text-sm">for Cursor / Grok Build</span>
                 </div>
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
+                  <span class="text-rust font-mono text-sm font-medium">GEMINI.md</span>
+                  <span class="text-muted text-sm">for Gemini</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
                   <span class="text-rust font-mono text-sm font-medium">.github/copilot-instructions.md</span>
-                  <span class="text-muted text-sm">for Copilot</span>
+                  <span class="text-muted text-sm">for GitHub Copilot</span>
                 </div>
               </div>
-              <p class="text-sm text-muted mt-5">≤ 150 lines each. Compact by default.</p>
+              <p class="text-sm text-muted mt-5">Compact by default: CLAUDE.md is capped at 150 lines. Claude Code, Cursor, and Copilot also get split rule files.</p>
             </div>
           </div>
 
@@ -240,24 +245,24 @@
                 The AI calls these only when it needs a specific detail.
               </p>
               <div class="flex-col gap-2">
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
                   <span class="text-teal font-mono text-sm font-medium">rails_get_schema</span>
                   <span class="text-muted text-sm">tables, columns, indexes</span>
                 </div>
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
                   <span class="text-teal font-mono text-sm font-medium">rails_get_model_details</span>
                   <span class="text-muted text-sm">associations, validations, scopes</span>
                 </div>
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
                   <span class="text-teal font-mono text-sm font-medium">rails_get_routes</span>
                   <span class="text-muted text-sm">HTTP verbs, paths, actions</span>
                 </div>
-                <div class="flex items-center gap-3 glass-card rounded-lg px-4 py-3">
+                <div class="flex flex-wrap items-center gap-3 glass-card rounded-lg px-4 py-3">
                   <span class="text-teal font-mono text-sm font-medium">rails_search_code</span>
-                  <span class="text-muted text-sm">ripgrep across your codebase</span>
+                  <span class="text-muted text-sm">regex search across the app</span>
                 </div>
               </div>
-              <p class="text-sm text-muted mt-5">11 built-in tools. All read-only.</p>
+              <p class="text-sm text-muted mt-5">22 built-in tools, all read-only. 20 are registered by default. The other two read live data and are opt-in.</p>
             </div>
           </div>
         </div>
@@ -320,21 +325,21 @@
         <!-- Details -->
         <div class="grid grid-cols-2 gap-6">
           <div class="glass-card rounded-xl p-6">
-            <h4 class="font-semibold text-white mb-2">Introspect</h4>
+            <h3 class="font-semibold text-white mb-2">Introspect</h3>
             <p class="text-sm text-muted leading-relaxed">
-              Up to 27 built-in scanners read your app: schema, models, routes, controllers, gems, tests, conventions, views, Turbo, Stimulus, auth, API, DevOps, and more.
+              By default, 9 introspectors read the schema, models, routes, controllers, jobs, gems, tests, conventions, and migrations. The <code class="text-teal font-mono text-xs">:full</code> preset runs 28 and adds views, Turbo, Stimulus, auth, API, DevOps, and more.
             </p>
           </div>
           <div class="glass-card rounded-xl p-6">
-            <h4 class="font-semibold text-white mb-2">Generate</h4>
+            <h3 class="font-semibold text-white mb-2">Generate</h3>
             <p class="text-sm text-muted leading-relaxed">
-              <code class="text-rust font-mono text-xs">rails ai:bridge</code> writes compact files tailored to each AI tool's format and size limits. Split rules keep per-file guidance focused.
+              <code class="text-rust font-mono text-xs">rails ai:bridge</code> writes files in each assistant's format and within its size limits. Split rule files cover one topic each, such as models or controllers.
             </p>
           </div>
           <div class="glass-card rounded-xl p-6">
-            <h4 class="font-semibold text-white mb-2">Serve</h4>
+            <h3 class="font-semibold text-white mb-2">Serve</h3>
             <p class="text-sm text-muted leading-relaxed">
-              <code class="text-teal font-mono text-xs">rails ai:serve</code> starts an MCP server Claude Code and Cursor auto-detect. Supports stdio and HTTP transports.
+              <code class="text-teal font-mono text-xs">rails ai:serve</code> starts the MCP server over stdio, and <code class="text-teal font-mono text-xs">rails ai:serve_http</code> serves it over HTTP. Claude Code finds it through <code class="text-teal font-mono text-xs">.mcp.json</code>. For Cursor, Codex, or Gemini, run the installer with <code class="text-teal font-mono text-xs">--mcp-clients</code>.
             </p>
           </div>
         </div>
@@ -349,7 +354,7 @@
           What your AI actually sees.
         </h2>
         <p class="text-lg text-muted max-w-2xl mb-14">
-          Here is how a tool call works in practice. Start broad, then drill in.
+          Two tool calls against the <a href="https://github.com/igmarin/rails-ai-bridge/blob/main/docs/EXAMPLES.md">demo app</a> in the gem's repository, a small Rails 8 app with three models. The second response is shortened.
         </p>
 
         <div class="grid grid-cols-2 gap-8">
@@ -364,46 +369,50 @@
             <div class="flex items-center gap-3 my-4">
               <span class="bg-teal/10 text-white text-xs font-bold px-6 py-2 rounded">RESPONSE</span>
             </div>
-            <pre class="code-block text-muted/90 overflow-x-auto"><code>users ............... 12 columns
-orders .............. 8 columns
-order_items ......... 6 columns
-products ............ 14 columns
-categories .......... 4 columns</code></pre>
-            <p class="text-sm text-muted mt-4">The AI gets oriented fast without drowning in detail.</p>
+            <pre class="code-block text-muted/90 overflow-x-auto"><code># Schema Summary (3 tables)
+
+- **comments** [INFERRED] — 4 columns, 0 indexes
+- **posts** [INFERRED] — 6 columns, 0 indexes
+- **users** [INFERRED] — 4 columns, 1 indexes</code></pre>
+            <p class="text-sm text-muted mt-4">[INFERRED] means the fact was parsed from db/schema.rb without a database connection. With a live database, the tag is [VERIFIED].</p>
           </div>
 
           <!-- Example 2: Drill-in -->
           <div class="bg-ink rounded-2xl p-6">
             <div class="flex items-center gap-3 mb-5">
               <span class="bg-rust/10 text-white text-xs font-bold px-6 py-2 rounded">REQUEST</span>
-              <span class="text-muted font-mono text-sm">rails_get_model_details</span>
+              <span class="text-muted font-mono text-sm">rails_get_context</span>
             </div>
-            <pre class="code-block text-muted/90 overflow-x-auto"><code>{"model": "Order"}</code></pre>
+            <pre class="code-block text-muted/90 overflow-x-auto"><code>{"model": "Post"}</code></pre>
 
             <div class="flex items-center gap-3 my-4">
               <span class="bg-teal/10 text-white text-xs font-bold px-6 py-2 rounded">RESPONSE</span>
             </div>
-            <pre class="code-block text-muted/90 overflow-x-auto"><code>belongs_to :user
-has_many :order_items
-dependent: :destroy
+            <pre class="code-block text-muted/90 overflow-x-auto"><code>## Model
 
-validates :total, numericality: { &gt;= 0 }
-scope :pending, -&gt; { where(status: 'pending') }
-enum status: { pending: 0, paid: 1, shipped: 2 }</code></pre>
-            <p class="text-sm text-muted mt-4">Exact details, only when needed. No hallucinated columns.</p>
+- **Post** — 2 associations, 3 validations, tier: `supporting`
+- `belongs_to` **user** [VERIFIED]
+- `has_many` **comments** [VERIFIED]
+- `presence` on title
+
+## Routes
+
+- **posts** — 9 routes (`/`, `/posts`, `/posts`)</code></pre>
+            <p class="text-sm text-muted mt-4">One call returns the table, model, routes, and controller for a feature.</p>
           </div>
         </div>
 
         <!-- Semantic tier callout -->
         <div class="mt-10 glass-card rounded-2xl p-6 border border-rust/15">
-          <h4 class="font-semibold text-white mb-2">Semantic model tiering</h4>
+          <h3 class="font-semibold text-white mb-2">Semantic model tiering</h3>
           <p class="text-muted leading-relaxed mb-4">
-            Models are classified by importance so the AI knows where to focus first:
+            Each model gets a tier. You name the core models in <code class="font-mono text-xs">config.core_models</code>. The gem works out the rest from associations and columns:
           </p>
           <div class="flex flex-wrap gap-3">
-            <span class="bg-rust/10 text-white px-6 py-3 rounded-lg text-sm font-medium">core_entity — User, Order</span>
-            <span class="bg-teal/10 text-white px-6 py-3 rounded-lg text-sm font-medium">rich_join — OrderItem</span>
-            <span class="bg-warm text-white px-6 py-3 rounded-lg text-sm font-medium">supporting — AuditLog</span>
+            <span class="bg-rust/10 text-white px-6 py-3 rounded-lg text-sm font-medium">core_entity: models you list</span>
+            <span class="bg-teal/10 text-white px-6 py-3 rounded-lg text-sm font-medium">pure_join: join models with only keys</span>
+            <span class="bg-teal/10 text-white px-6 py-3 rounded-lg text-sm font-medium">rich_join: join models with extra columns</span>
+            <span class="bg-warm text-white px-6 py-3 rounded-lg text-sm font-medium">supporting: everything else</span>
           </div>
         </div>
       </div>
@@ -422,36 +431,36 @@ enum status: { pending: 0, paid: 1, shipped: 2 }</code></pre>
             <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center mb-4">
               <svg class="w-10 h-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             </div>
-            <h4 class="font-semibold text-white mb-2">Read-only tools</h4>
+            <h3 class="font-semibold text-white mb-2">Read-only tools</h3>
             <p class="text-sm text-muted leading-relaxed">
-              Every MCP tool inspects structure. None write files or mutate the database.
+              The built-in MCP tools do not write files or change the database. Their answers still describe your app's internals, so treat them as private.
             </p>
           </div>
           <div class="glass-card rounded-xl p-6">
             <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center mb-4">
               <svg class="w-10 h-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
             </div>
-            <h4 class="font-semibold text-white mb-2">Secrets filtered</h4>
+            <h3 class="font-semibold text-white mb-2">Secrets filtered</h3>
             <p class="text-sm text-muted leading-relaxed">
-              Credentials, .env files, master.key, and private config paths are excluded from generated context.
+              Generated context avoids credential values and leaves out paths such as .env files, Rails credentials, master.key, and private keys.
             </p>
           </div>
           <div class="glass-card rounded-xl p-6">
             <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center mb-4">
               <svg class="w-10 h-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
-            <h4 class="font-semibold text-white mb-2">Production-safe</h4>
+            <h3 class="font-semibold text-white mb-2">HTTP needs your setup</h3>
             <p class="text-sm text-muted leading-relaxed">
-              HTTP MCP requires explicit opt-in and an auth token in production. stdio is local-only.
+              HTTP MCP is optional and binds to 127.0.0.1 by default. It accepts anonymous requests unless you configure authentication. In production it does not start without it. See the <a href="https://github.com/igmarin/rails-ai-bridge/blob/main/docs/mcp-security.md">security notes</a>.
             </p>
           </div>
           <div class="glass-card rounded-xl p-6">
             <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center mb-4">
               <svg class="w-10 h-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             </div>
-            <h4 class="font-semibold text-white mb-2">Opt-in extras</h4>
+            <h3 class="font-semibold text-white mb-2">Opt-in extras</h3>
             <p class="text-sm text-muted leading-relaxed">
-              <code class="font-mono text-xs">database_stats</code> is opt-in because it queries PostgreSQL table statistics.
+              <code class="font-mono text-xs">rails_query</code> and <code class="font-mono text-xs">rails_read_logs</code> are off by default because they read live application data. <code class="font-mono text-xs">database_stats</code> is opt-in because it queries PostgreSQL table statistics.
             </p>
           </div>
         </div>
@@ -463,10 +472,10 @@ enum status: { pending: 0, paid: 1, shipped: 2 }</code></pre>
       <div class="max-w-4xl mx-auto w-full text-center">
         <p class="text-rust font-medium text-sm tracking-widest uppercase mb-4">Next steps</p>
         <h2 class="font-display text-6xl text-white mb-6">
-          Try it in five minutes.
+          Install it in your app.
         </h2>
         <p class="text-lg text-muted mb-12 max-w-2xl mx-auto">
-          Add the gem, run the installer, generate your bridge files, and start the MCP server.
+          You need Ruby 3.3 or newer and Rails 7.1 or newer. Add the gem, run the installer, generate the context files, and start the MCP server. Claude Code starts the server itself.
         </p>
 
         <div class="bg-ink rounded-2xl p-6 p-8 text-left max-w-2xl mx-auto mb-10">
@@ -496,7 +505,7 @@ enum status: { pending: 0, paid: 1, shipped: 2 }</code></pre>
         </div>
 
         <p class="text-sm text-muted">
-          Commit the generated files so your whole team benefits from the same AI context.
+          Commit the generated files so your team shares them. The installer adds the JSON cache, .ai-context.json, to .gitignore. The <a href="https://github.com/igmarin/rails-ai-bridge/blob/main/docs/GUIDE.md">guide</a> lists every command and option.
         </p>
       </div>
     </section>
@@ -513,10 +522,9 @@ enum status: { pending: 0, paid: 1, shipped: 2 }</code></pre>
       <p>
         Built with HTML & CSS — no frameworks, no Jekyll, no dependencies.
         &nbsp;·&nbsp;
-        <a href="https://gitlab.com/igmarin/ismaelmarin">Source</a>
+        <a href="https://github.com/igmarin/igmarin.github.io">Source</a>
       </p>
     </footer>
 
-  </div>
 </body>
 </html>

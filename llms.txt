@@ -1,8 +1,6 @@
 # Ismael Marin — Software Engineer & Tech Lead
 
-Ruby on Rails · Rust · AI Engineering · Backend Architecture · MCP
-
-Software engineer and technical leader with deep experience building backend systems, SaaS products, integrations, and engineering teams for U.S. and Latin American companies. Ruby on Rails is my deepest production ecosystem, while I now work regularly with Rust, Elixir/Phoenix, and Python, particularly around developer infrastructure and AI systems. I approach AI as a software engineering problem: clear specifications, useful context, tests, guardrails, and evals. I have worked remotely throughout my career and remain hands-on with architecture and implementation.
+Open-source tools that help AI coding assistants work on real codebases, by Ismael Marin, a software engineer and tech lead in León, Mexico. Ruby on Rails is his deepest production stack; he also works with Rust, Elixir/Phoenix, and Python. Career history and contact are on https://ismaelmarin.dev/.
 
 ## Availability
 
@@ -10,39 +8,38 @@ Open to full-time, part-time, and contract opportunities.
 
 - Main portfolio, résumé, and contact: https://ismaelmarin.dev/
 - GitHub profile and technical work: https://github.com/igmarin
-- Portfolio bridge: https://igmarin.github.io/
+- Open-source projects: https://igmarin.github.io/
 - HTML résumé: https://igmarin.github.io/resume/
 - PDF résumé: https://igmarin.github.io/resume/ismael-marin-resume.pdf
 - Booking: https://cal.com/ismael-marin/lets-talk
 
-## Selected production work
+## Main projects
 
-### Dealerware · May 2022–April 2026
+- **rails-ai-bridge:** Gives AI coding assistants the real schema, routes, and models of a Rails app through generated context files and a read-only MCP server. Install: `gem 'rails-ai-bridge'`, then `rails generate rails_ai_bridge:install` and `rails ai:bridge`. More than 14,000 total RubyGems downloads as of 2026-12-31 UTC. https://github.com/igmarin/rails-ai-bridge
+- **ruby-skill-bench:** Runs the same task with and without a skill (a file of instructions for an AI coding agent), has a blind judge score each result, and shows the difference. Install: `gem install ruby-skill-bench`. More than 5,000 total RubyGems downloads as of 2026-12-31 UTC. https://github.com/igmarin/ruby-skill-bench
+- **fabrikmsta:** Takes a GitHub issue with acceptance criteria through planning, building, checks, and review to a pull request. By default a person merges it. Needs Python 3.10+, git, gh, and the command-line agents it runs. https://github.com/igmarin/fabrikmsta
 
-Worked on distributed systems processing approximately 10,000 telematics events per minute. Authored 40+ ADRs/RFCs and contributed 370+ merged pull requests across 20+ production repositories. Led a zero-downtime Elasticsearch-to-OpenSearch migration that materially reduced infrastructure cost while preserving production availability.
+## Skill packs
 
-### Nebula Ideas · Head of Strategy / Technical Advisor · 2010–Present
+- **agnostic-planning-skills:** Planning and delivery for any language, including the intake, heads-down, and ship-gate workflow. https://github.com/igmarin/agnostic-planning-skills
+- **rails-agent-skills:** Rails. https://github.com/igmarin/rails-agent-skills
+- **ruby-core-skills:** Plain Ruby. https://github.com/igmarin/ruby-core-skills
+- **rust-core-skills:** Rust. https://github.com/igmarin/rust-core-skills
+- **elixir-phoenix-skills:** Elixir, Phoenix, LiveView, and Ecto. https://github.com/igmarin/elixir-phoenix-skills
 
-Advise startups and product teams on architecture, backend modernization, AI adoption, technical strategy, and product development while remaining hands-on with implementation.
+## Also building
 
-## Open-source work
+- **rs-nightshift:** A Rust command-line tool that runs coding jobs on local models overnight and leaves the changes uncommitted for review. https://github.com/igmarin/rs-nightshift
+- **esp32-mosaic-adventures:** A guitar and bass tuner for a small ESP32 board; it still misreads some notes. https://github.com/igmarin/esp32-mosaic-adventures
+- **dotfiles:** Terminal and coding-agent setup. https://github.com/igmarin/dotfiles
+- **Ludavela:** An offline iOS app of calm games in English and Spanish for older adults. In progress, not released.
 
-- **rails-ai-bridge:** MCP and context infrastructure that helps AI coding assistants understand Rails applications through generated project context and read-only introspection. RubyGems recorded more than 10,000 total downloads as of 2026-09-25 UTC. https://github.com/igmarin/rails-ai-bridge
-- **ruby-skill-bench:** Evaluates whether engineering skills and context improve AI-agent performance through isolated runs, baseline-versus-context comparison, and blind judging. RubyGems recorded more than 3,000 total downloads as of 2026-09-25 UTC. https://github.com/igmarin/ruby-skill-bench
-- **rails-agent-skills / ruby-core-skills:** Engineering skill libraries for Rails and Ruby development.
-- **brigid:** A Rust CLI that turns a codebase into a multi-chapter Markdown tutorial with Mermaid diagrams, setup guidance, and an architecture overview. https://github.com/igmarin/brigid
-- **rs-guard:** A Rust CLI for multi-provider AI reviews of GitHub pull requests, with local pre-commit mode and per-run metrics. https://github.com/nebulaideas/rs-guard
-- **pi-vida:** A launcher for Pi and other coding-agent hosts that loads language-specific skills, safety controls, and workflows. https://github.com/igmarin/pi-vida
-- **Rust skills:** [rust-core-skills](https://github.com/igmarin/rust-core-skills) covers ownership, type-driven design, error handling, project context, and Cargo TDD.
-- **Elixir/Phoenix skills:** [elixir-phoenix-skills](https://github.com/igmarin/elixir-phoenix-skills) provides guidance for idiomatic Elixir, Phoenix, LiveView, Ecto, OTP, testing, security, and deployment.
+## Writing and radio
 
-## Technical focus
-
-Ruby on Rails, Rust, Elixir/Phoenix, Python, PostgreSQL, Redis, Sidekiq, REST APIs, OpenSearch, AWS, Docker, distributed systems, software architecture, DDD, hexagonal architecture, TDD, BDD, MCP, LLM integration, AI agents, evals, context engineering, guardrails, RAG, and technical leadership.
-
-## Writing and public communication
-
-Technical writing on software architecture and AI engineering: https://medium.com/@igmarin. Regular contributor on AI adoption and its limits for Radio Fórmula. Co-host of the Spanish-language AI and technology segment De Mentes Aumentadas: https://open.spotify.com/show/1heMVnJeTE32SFUNzOWdFe
+- "Skills vs. Evals: A Hard Architectural Lesson Tessl Forced Me to Learn": https://medium.com/@igmarin/skills-vs-evals-a-hard-architectural-lesson-tessl-forced-me-to-learn-d891d0107308
+- "Your Rails App Finally Speaks AI: A Deep Dive into rails-ai-bridge": https://medium.com/@igmarin/your-rails-app-finally-speaks-ai-a-deep-dive-into-rails-ai-bridge-051dbe728b1e
+- "Your JSON Column Is Not a Settings System": https://medium.com/@igmarin/your-json-column-is-not-a-settings-system-4b7dc46e747f
+- De Mentes Aumentadas, a Spanish-language radio segment and podcast about AI and technology that Ismael co-hosts: https://open.spotify.com/show/1heMVnJeTE32SFUNzOWdFe
 
 ## Profiles
 

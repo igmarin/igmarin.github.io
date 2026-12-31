@@ -2,7 +2,7 @@
 
 [Visit the site](https://igmarin.github.io/) · [Read the résumé](https://igmarin.github.io/resume/) · [See the code](https://github.com/igmarin)
 
-This site connects [Ismael’s main portfolio](https://ismaelmarin.dev/) with his technical work on GitHub. It highlights selected projects, writing, and ways to get in touch.
+This site explains Ismael’s open-source tools and how to install them. His experience, résumé, and contact details are on [ismaelmarin.dev](https://ismaelmarin.dev/).
 
 ## Run locally
 
