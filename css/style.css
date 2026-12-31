@@ -2,13 +2,10 @@
 
 :root {
   --bg: oklch(0.12 0.02 245);          /* #060b13 */
-  --bg-card: oklch(0.20 0.03 240 / 0.4); /* rgba(20, 28, 40, 0.4) */
-  --bg-card-hover: oklch(0.25 0.04 240 / 0.6); /* rgba(30, 40, 60, 0.6) */
   --bg-card-solid: oklch(0.20 0.03 240);  /* #141c28 */
   --bg-ink: oklch(0.18 0.03 250);         /* #0f172a */
   --cyan: oklch(0.82 0.13 210);         /* #4cd7f6, links and buttons */
   --bg-warm: oklch(1 0 0 / 0.06);       /* rgba(255, 255, 255, 0.06) */
-  --primary: oklch(0.51 0.24 278);     /* #4f46e5 */
   --secondary: oklch(0.72 0.18 201);   /* #06b6d4 */
   --accent: oklch(0.58 0.23 281);      /* #8b5cf6 */
   --rust: oklch(0.72 0.15 38);         /* readable as text on --bg */
@@ -249,7 +246,7 @@ body {
 .text-rust { color: var(--rust); }
 .text-teal { color: var(--teal); }
 .text-muted { color: var(--gray); }
-.text-cyan { color: var(--secondary); }
+.text-cyan { color: var(--cyan); }
 .text-white { color: var(--white); }
 .text-gray-light { color: var(--gray-light); }
 .text-ink { color: var(--white); }
@@ -536,7 +533,7 @@ svg .shape-section-bg { fill: rgba(20, 28, 40, 0.5); stroke: var(--border-color)
 .section-divider-soft {
   border: none;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  background: var(--border-color);
   margin: 0;
 }
 
@@ -966,7 +963,7 @@ footer a:hover {
   .nav-links { 
     display: none;
     position: fixed;
-    top: 56px;
+    top: 72px;
     inset-inline: 0;
     bottom: 0;
     background: var(--bg);
@@ -1007,7 +1004,7 @@ footer a:hover {
   }
 
   section {
-    scroll-margin-top: 60px;
+    scroll-margin-top: 80px;
   }
   
   nav {
@@ -1042,6 +1039,7 @@ footer a:hover {
 }
 
 .bg-teal-solid { background: oklch(0.45 0.10 195); }
+.bg-rust { background: oklch(0.48 0.18 35); }
 
 /* code-block syntax highlighting */
 .code-block .comment { color: #6c7086; }
@@ -1084,6 +1082,8 @@ footer a:hover {
   flex-direction: column;
   height: 380px;
 }
+
+.terminal-window:focus-within { border-color: var(--cyan); }
 
 .terminal-header {
   background: rgba(255, 255, 255, 0.03);
@@ -1188,6 +1188,6 @@ footer a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .terminal-body { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

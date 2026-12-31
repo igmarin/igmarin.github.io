@@ -199,7 +199,7 @@ Type 'help' for more commands.</div>
           <p>Gives your AI assistant the real schema, routes, and models of a Rails app, so it does not have to guess. It writes context files for Claude Code, Codex, Gemini, GitHub Copilot, and Cursor, and runs a read-only MCP server the assistant can query.</p>
           <p class="lead-links"><a href="rails-ai-bridge-site/">How it works</a> <a href="https://github.com/igmarin/rails-ai-bridge">Source</a> <a href="https://rubygems.org/gems/rails-ai-bridge">More than 14,000 total downloads (2026-12-31 UTC)</a></p>
         </div>
-        <pre class="lead-install" tabindex="0" aria-label="Install rails-ai-bridge"><code># Gemfile
+        <pre class="lead-install" tabindex="0" role="region" aria-label="Install rails-ai-bridge"><code># Gemfile
 gem 'rails-ai-bridge'
 
 # then
@@ -214,7 +214,7 @@ rails ai:bridge</code></pre>
           <p>A skill is a file of instructions that an AI coding agent loads for one kind of task. This gem runs the same task with and without a skill, has a judge model score each result without knowing which is which, and shows the difference, so you can measure whether the skill helps.</p>
           <p class="lead-links"><a href="ruby-skill-bench-site/">How it works</a> <a href="https://github.com/igmarin/ruby-skill-bench">Source</a> <a href="https://rubygems.org/gems/ruby-skill-bench">More than 5,000 total downloads (2026-12-31 UTC)</a></p>
         </div>
-        <pre class="lead-install" tabindex="0" aria-label="Install ruby-skill-bench"><code>gem install ruby-skill-bench</code></pre>
+        <pre class="lead-install" tabindex="0" role="region" aria-label="Install ruby-skill-bench"><code>gem install ruby-skill-bench</code></pre>
       </article>
 
       <article class="lead-project">
@@ -224,10 +224,11 @@ rails ai:bridge</code></pre>
           <p>You need Python 3.10+, <code>git</code>, <code>gh</code>, and the command-line agents you want it to use, such as Claude Code or Codex.</p>
           <p class="lead-links"><a href="https://github.com/igmarin/fabrikmsta#quick-start-your-first-repository">Quick start</a> <a href="https://github.com/igmarin/fabrikmsta">Source</a></p>
         </div>
-        <pre class="lead-install" tabindex="0" aria-label="Install fabrikmsta"><code>git clone https://github.com/igmarin/fabrikmsta
+        <pre class="lead-install" tabindex="0" role="region" aria-label="Install fabrikmsta"><code>git clone https://github.com/igmarin/fabrikmsta
 cd fabrikmsta
 mkdir -p ~/.local/bin
 ln -sf "$PWD/bin/fabrikmsta" ~/.local/bin/fabrikmsta
+# ~/.local/bin must be on your PATH
 fabrikmsta doctor</code></pre>
       </article>
     </div>
@@ -238,7 +239,7 @@ fabrikmsta doctor</code></pre>
     <h2 class="section-title">Skill packs</h2>
     <p class="section-intro">Sets of skills for Claude Code, Codex, and other agents. The planning pack has the workflow I use when I work with an agent myself: <code>intake</code> turns a ticket into acceptance criteria, <code>heads-down</code> builds it test-first, and <code>ship-gate</code> checks it and opens a draft pull request. fabrikmsta is for running that kind of work unattended.</p>
 
-    <pre class="lead-install" tabindex="0" aria-label="Install the planning pack"><code>npx skills add igmarin/agnostic-planning-skills -g --skill '*' -a claude-code codex -y</code></pre>
+    <pre class="lead-install" tabindex="0" role="region" aria-label="Install the planning pack"><code>npx skills add igmarin/agnostic-planning-skills -g --skill '*' -a claude-code codex -y</code></pre>
 
     <ul class="link-list">
       <li><a href="agnostic-planning-skills-site/">agnostic-planning-skills</a> <span>Planning and delivery, for any language</span></li>

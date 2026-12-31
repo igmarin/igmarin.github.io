@@ -31,7 +31,7 @@ The PDF is a supplied CV artifact. Check its content and provenance before repla
 
 ## Design
 
-Flat dark background, DM Serif Display for headings, DM Mono for everything else, one cyan for links and buttons. Lists are rows split by a rule, not cards. No gradients, blur, glow, hover lift, emoji icons, or labels above headings. `css/style.css` is shared with every `*-site/` page, so check those pages after changing it.
+Flat dark background, DM Serif Display for headings, DM Mono for everything else, one cyan for links and buttons. No gradients, blur, glow, or hover lift. On the homepage, lists are rows split by a rule, with no cards, emoji icons, or labels above headings; project pages may use flat cards and a short label. `css/style.css` is shared with every `*-site/` page, so check those pages after changing it.
 
 ## Review before publishing
 
