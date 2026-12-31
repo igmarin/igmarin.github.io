@@ -1,4 +1,6 @@
-# Hanakai Yaku
+# Hanakai Yaku (archived)
+
+**This project is archived and no longer maintained.** The code remains readable in the [GitHub repository](https://github.com/igmarin/hanakai-yaku). Current projects: https://igmarin.github.io/#work. The text below is kept as a historical record.
 
 > A library of 35 atomic skills and 10 orchestrated agents that turn AI coding assistants into disciplined Hanami collaborators. Enforces TDD and DDD discipline for Hanami 2.x Ruby applications.
 
@@ -17,7 +19,7 @@ Every skill uses the same structure: YAML frontmatter, quick reference, HARD-GAT
 ## Docs
 
 - [README](https://github.com/igmarin/hanakai-yaku): Full reference with skill catalog and agent descriptions
-- [CONTEXT.md](https://github.com/igmarin/hanakai-yaku/blob/main/CONTEXT.md): Shared language — 10 core terms every skill uses
+- CONTEXT.md (not in the archived repository, so no link): Shared language — 10 core terms every skill uses
 - [SKILL.md files](https://github.com/igmarin/hanakai-yaku/tree/main/skills): Individual skill definitions
 
 ## Source

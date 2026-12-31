@@ -1,30 +1,48 @@
 # Agnostic Planning Skills
 
-> Framework-agnostic AI planning capabilities. Enforces PM and software engineering planning discipline with structured templates for PRDs and task estimation.
+> 9 language-independent skills for developers who use a coding agent (Claude Code, Codex, Cursor, Cline and others): a workflow that takes a ticket to a draft pull request you review, plus planning skills.
 
-A library of 10 skills and 4 orchestrated agents that turn AI coding assistants into disciplined product collaborators. The core rule: no code without an approved PRD. Every skill contains HARD-GATE rules that block the AI from proceeding until artifacts are explicitly approved.
+Each skill is one `skills/<name>/SKILL.md` file. The agent reads only its short description until a request matches, then loads the rest. The README is the maintained reference.
 
-Skills are organized into 5 categories:
-- **PRD**: create-prd (structured requirements document), review-prd (completeness/feasibility evaluation)
-- **Task Management**: generate-tasks (TDD task checklists), plan-tickets (tracker-ready drafts), estimate-tasks (story points/t-shirt sizes with confidence)
-- **Backlog**: prioritize-backlog (RICE, MoSCoW, value-vs-effort matrix)
-- **Ceremony**: plan-sprint (sprint planning with capacity calculation), create-retrospective (what went well, action items)
-- **Execution**: identify-risks (6 risk patterns), generate-status-report (stakeholder summaries)
+## Workflow
 
-Agents chain skills into complete workflows:
-- **product-owner**: Discovery → PRD → Review → Tasks → Tickets → Sprint
-- **project-manager**: Estimation → Risk → Tracking → Status
-- **tech-lead**: PRD Review → Feasibility → Estimation Quality → Risk Report (Go/No-Go)
-- **delivery-lead**: Full cycle — Scope → Plan → Prioritize → Sprint → Execute → Retrospect
+1. `intake`: turns a ticket into numbered Given/When/Then acceptance criteria, each with a proof, in the PR body draft
+2. `heads-down`: builds each criterion test-first on a branch, with one green commit per criterion
+3. `ship-gate`: runs lint, tests and a local review, records evidence for each criterion and opens a draft PR
 
-Skills auto-detect project conventions from existing files (package.json, Gemfile, Cargo.toml) — no configuration required.
+A single change, bug or refactor starts at `heads-down`. Reviews, PR comments and red CI go straight to `ship-gate`. The agent never merges, never marks the PR ready for review and never force pushes.
 
-## Docs
+## Planning
 
-- [README](https://github.com/igmarin/agnostic-planning-skills): Full reference, install guide, skill catalog
-- [SKILL.md files](https://github.com/igmarin/agnostic-planning-skills/tree/main/skills): Individual skill definitions with HARD-GATE rules and step-by-step processes
+- `idea-preplan-interrogator`: questions a raw idea in rounds and writes a verdict: proceed, narrow, narrow to research, or don't build
+- `plan-sprint`: ranks a backlog, then picks tickets, sets one goal and plans to at most 80% of capacity
+- `generate-status-report`: status updates and risk registers in which every risk cites its evidence
+- `github-issue`: creates, updates, closes or moves GitHub issues, only when you ask for that action
 
-## Source
+## Specialists
 
-- [GitHub](https://github.com/igmarin/agnostic-planning-skills)
-- Install: `gh skill install igmarin/agnostic-planning-skills` or `npx skills add igmarin/agnostic-planning-skills`
+- `candor`: a position with its reason and the strongest real objection, without praise
+- `judgment-gate`: splits a go/no-go or ranking into narrow questions for independent judges; you make the final call
+
+## Install
+
+This pack only:
+
+```sh
+npx skills add igmarin/agnostic-planning-skills -g --skill '*' -a claude-code codex -y
+```
+
+With a profile that adds language packs (`foundation`, `ruby-rails`, `rust`, `elixir-phoenix` or `ruby-rails-rust`):
+
+```sh
+git clone https://github.com/igmarin/agnostic-planning-skills.git
+cd agnostic-planning-skills
+bash scripts/setup-profile.sh ruby-rails
+bash scripts/link-claude-skills.sh   # Claude Code only: it reads ~/.claude/skills
+```
+
+## Links
+
+- [README](https://github.com/igmarin/agnostic-planning-skills#readme): maintained reference
+- [Skill files](https://github.com/igmarin/agnostic-planning-skills/tree/main/skills)
+- [Changelog](https://github.com/igmarin/agnostic-planning-skills/blob/main/CHANGELOG.md): includes skills removed in 6.0.0

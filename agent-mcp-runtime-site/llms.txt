@@ -1,4 +1,6 @@
-# Agent MCP Runtime
+# Agent MCP Runtime (archived)
+
+**This project is archived and no longer maintained.** The code remains readable in the [GitHub repository](https://github.com/igmarin/agent-mcp-runtime). Current projects: https://igmarin.github.io/#work. The text below is kept as a historical record.
 
 > A safe Rust CLI for Model Context Protocol (MCP) runtime management. Orchestrates communication between LLMs and external tools via standard I/O streams using the ReAct reasoning pattern.
 

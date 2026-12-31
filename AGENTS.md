@@ -4,7 +4,9 @@ This is a static GitHub Pages repository. The root of `master` is published at `
 
 ## Editorial direction
 
-- This site bridges `ismaelmarin.dev` (broad career story and contact) and `github.com/igmarin` (technical work). Give visitors a clear path to both.
+- This site has one job: explain the open-source tools and how to install them. Career history, services, and tech stack belong on `ismaelmarin.dev`; the GitHub profile says what is current. Link to both instead of repeating them.
+- This homepage is the only full list of projects. Archived projects do not appear on it. Their `*-site/` pages stay online with an archived notice because `ismaelmarin.dev` redirects old links to them.
+- Do not write version, tool, or skill counts on the homepage; they go out of date. Say what a tool does in plain words, and define “skill” where it first appears.
 - Use **Ismael Marin** as the public display name. The full name, **Ismael Guillermo Marín Cabrera**, and other established spellings belong in the `Person` structured data’s `alternateName` list. The supplied PDF CV uses the formal name.
 - Keep full-time, part-time, and contract work equally visible. Keep the résumé download and booking/contact links as distinct actions.
 - Write plainly and specifically. Prefer concrete work and results over stock praise, broad capability lists, or claims about impact without evidence. Avoid generated-sounding slogans and repetition.
@@ -13,19 +15,23 @@ This is a static GitHub Pages repository. The root of `master` is published at `
 ## Facts that need care
 
 - The Dealerware rate is **approximately 10,000 telematics events per minute**. Do not reword it as a transaction rate or combine it with a separate peak workload without evidence.
-- Download counts are lifetime RubyGems counts, not revenue: the existing copy says **more than 10,000** for `rails-ai-bridge` and **more than 3,000** for `ruby-skill-bench`, each dated **2026-09-25 UTC**. Refresh the source and date if changing those figures.
+- Download counts are lifetime RubyGems counts, not revenue: the existing copy says **more than 14,000** for `rails-ai-bridge` and **more than 5,000** for `ruby-skill-bench`, each dated **2026-12-31 UTC**. Refresh the source and date if changing those figures.
 - Do not infer a total years-of-experience claim from an old page. Use the career dates in the current CV.
 
 ## Keep related files in sync
 
 | Change | Check together |
 | --- | --- |
-| Homepage message | `index.html`, its metadata and JSON-LD, `llms.txt` |
+| Homepage message or project list | `index.html`, its metadata and JSON-LD, the `terminalCommands` text in its script, `llms.txt` |
 | Career details | `resume/index.html`, `resume/llms-resume.txt`, the PDF CV |
 | Project link or page | Homepage links, the relevant `*-site/` directory, `sitemap.xml` |
 | Contact or availability | Homepage, résumé, and text versions |
 
 The PDF is a supplied CV artifact. Check its content and provenance before replacing it; a display-name edit elsewhere does not require rewriting it.
+
+## Design
+
+Flat dark background, DM Serif Display for headings, DM Mono for everything else, one cyan for links and buttons. No gradients, blur, glow, or hover lift. On the homepage, lists are rows split by a rule, with no cards, emoji icons, or labels above headings; project pages may use flat cards and a short label. `css/style.css` is shared with every `*-site/` page, so check those pages after changing it.
 
 ## Review before publishing
 
